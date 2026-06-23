@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find .. -maxdepth 1 -name \"*.md\" -o -name \"*.py\" -o -name \"*.json\" -o -name \"*.toml\" -o -name \"*.yaml\" -o -name \"*.yml\" 2>/dev/null | head -20)"
+    ]
+  }
+}

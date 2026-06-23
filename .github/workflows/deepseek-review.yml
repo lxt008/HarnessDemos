@@ -1,0 +1,25 @@
+name: DeepSeek Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize]   # 当 PR 被创建或更新时触发
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read               # 允许读取代码
+      pull-requests: write         # 允许在 PR 上发布评论
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0            # 获取完整 Git 历史，便于分析变更
+
+      - name: DeepSeek Code Review
+        uses: deepseek-ai/code-review-action@main   # DeepSeek 官方 Action
+        with:
+          api_key: ${{ secrets.DEEPSEEK_API_KEY }}
+          # 可选：指定模型（不指定则使用默认模型）
+          # model: "deepseek-chat"
