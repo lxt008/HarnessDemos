@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 HarnessSubAgentDemo — 演示 Claude Code 的 SubAgent 编排能力（Orchestrator + SubAgent 模式）。
 
-核心思想：一个**协调者（Orchestrator/Harness）** 调度多个**专有子 Agent** 协同完成复杂任务，每个子 Agent 分工明确、工具受限。
+核心思想：一个**协调者（Orchestrator/Harness）** 调度多个**专有子 Agent** 协同完成复杂任务，每个子 Agent 分工明确、工具受限。当然也可以并行执行！
 
 ## Project Structure
 
