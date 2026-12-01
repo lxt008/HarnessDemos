@@ -1,0 +1,50 @@
+prompts:
+  - "{{instruction}}"
+
+providers:
+  - id: deepseek:deepseek-flash
+    config:
+      showThinking: false
+
+tests:
+  - description: "精确匹配：输出应为纯数字"
+    vars:
+      instruction: "2+2 等于几？只回答数字。"
+    assert:
+      - type: equals
+        value: "4"
+
+  - description: "子串包含：应提到埃菲尔铁塔"
+    vars:
+      instruction: "巴黎最著名的地标是什么？用一句话回答。"
+    assert:
+      - type: contains
+        value: "埃菲尔铁塔"
+
+  - description: "正则：输出应为合法邮箱格式"
+    vars:
+      instruction: "随机生成一个邮箱地址，只输出邮箱本身。"
+    assert:
+      - type: regex
+        value: "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+
+  - description: "JSON 有效性：输出应为合法 JSON"
+    vars:
+      instruction: '返回一个 JSON：{"name":"Alice","age":30}，不要添加任何解释。'
+    assert:
+      - type: is-json
+
+  - description: "语义相似：含义接近即可，不要求逐字相同"
+    vars:
+      instruction: "用英语说'你好'。"
+    assert:
+      - type: similar
+        value: "Hello"
+        threshold: 0.6
+
+  - description: "JavaScript 自定义逻辑：输出长度应小于 20"
+    vars:
+      instruction: "用一个词描述夏天。"
+    assert:
+      - type: javascript
+        value: "output.length < 20"

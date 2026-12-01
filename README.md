@@ -1,0 +1,1 @@
+已定位到根因：DeepSeek 返回的`reasoning_content` 被 promptfoo 拼接进了`output` ，例如`"Thinking: ...\n\n4"` ，所以所有断言都在对"思考过程 + 答案"整体做匹配。另外第 2 个用例的断言本身也写错了。

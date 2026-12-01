@@ -1,0 +1,21 @@
+prompts:
+  - "把以下英文翻译成{{language}}：{{input}}"
+
+providers:
+  - deepseek:deepseek-flash
+  - openai:gpt-6-luna
+
+
+tests:
+  - vars:
+      language: French
+      input: Hello world
+    assert:
+      - type: icontains
+        value: bonjour
+  - vars:
+      language: Spanish
+      input: Where is the library?
+    assert:
+      - type: icontains
+        value: biblioteca

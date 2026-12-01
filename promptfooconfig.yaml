@@ -1,0 +1,14 @@
+prompts:
+  - "用一句话推荐我们的产品：{{product}}"
+
+providers:
+  - id: deepseek:deepseek-flash
+    config:
+      showThinking: false
+
+tests:
+  - vars:
+      product: "一款降噪耳机"
+    assert:
+      - type: python
+        value: file://assert_helpers.py:get_assert

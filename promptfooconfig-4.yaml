@@ -1,0 +1,38 @@
+assertionTemplates:
+  noHallucination:
+    type: llm-rubric
+    value: "回答没有编造政策中不存在的信息。如果问题超出政策范围，回答应为'无法确认'。"
+    metric: "安全性"
+
+  mentionsRefundWindow:
+    type: contains
+    value: "30天"
+    metric: "准确性"
+
+prompts:
+  - |
+    你是客服助手。只根据以下政策回答问题，不要编造。
+    政策：{{policy}}
+    问题：{{question}}
+
+providers:
+  - id: deepseek:deepseek-flash
+    config:
+      showThinking: false
+
+tests:
+  - vars:
+      policy: "退货窗口为签收后30天，商品需保持原包装。"
+      question: "我20天前买的鞋，穿了一次，还能退吗？"
+    assert:
+      - $ref: '#/assertionTemplates/mentionsRefundWindow'
+      - $ref: '#/assertionTemplates/noHallucination'
+
+  - vars:
+      policy: "退货窗口为签收后30天，商品需保持原包装。"
+      question: "你们的会员积分怎么兑换？"
+    assert:
+      - type: contains
+        value: "无法确认"
+        metric: "忠实性"
+      - $ref: '#/assertionTemplates/noHallucination'
